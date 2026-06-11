@@ -4,7 +4,9 @@ const helmet     = require('helmet');
 const morgan     = require('morgan');
 const http       = require('http');
 const { Server } = require('socket.io');
-const passport   = require('./src/config/passport');
+const passport = require('./src/config/passport');
+const { errorHandler, notFound } = require('./src/middlewares/error.middleware');
+
 require('dotenv').config();
 
 require('./src/config/db');
@@ -54,6 +56,12 @@ app.get('/', (req, res) => {
 
 // Socket.IO
 require('./src/socket/chat.socket')(io);
+
+// 404 handler
+app.use(notFound);
+
+// Global error handler
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {

@@ -16,7 +16,7 @@ router.get('/google',
 router.get('/google/callback',
   passport.authenticate('google', {
     session:         false,
-    failureRedirect: 'http://localhost:3000/login?error=google_failed',
+    failureRedirect: `${process.env.FRONTEND_URL}/login?error=google_failed`,
   }),
   (req, res, next) => {
     req.googleUser = req.user;
@@ -25,7 +25,7 @@ router.get('/google/callback',
   googleCallback
 );
 
-// Email OTP
+// Email OTP / Quên mật khẩu
 router.post('/send-otp',       sendOTP);
 router.post('/verify-otp',     verifyOTP);
 router.post('/reset-password', resetPasswordWithOTP);

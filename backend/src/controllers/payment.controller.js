@@ -29,7 +29,7 @@ const createMoMoPayment = async (req, res) => {
     const amount      = Math.round(order.deposit_amount);
     const orderInfo   = `Thanh toan coc don hang ${order.order_code}`;
     const redirectUrl = `${frontendUrl}/payment/result`;
-    const ipnUrl      = `http://localhost:5000/api/payments/momo-ipn`;
+    const ipnUrl      = process.env.MOMO_IPN_URL || 'http://localhost:5000/api/payments/momo-ipn';
     const requestType = 'captureWallet';
     const extraData   = Buffer.from(JSON.stringify({ order_id })).toString('base64');
 
@@ -158,7 +158,7 @@ const createMoMoFinalPayment = async (req, res) => {
     const amount      = String(remainingAmount);
     const orderInfo   = `Thanh toan con lai don hang ${order.order_code}`;
     const redirectUrl = `${frontendUrl}/payment/final-result`;
-    const ipnUrl      = `http://localhost:5000/api/payments/momo-final-ipn`;
+    const ipnUrl      = process.env.MOMO_IPN_FINAL_URL || 'http://localhost:5000/api/payments/momo-final-ipn';
     const requestType = 'captureWallet'; // Fix: dùng captureWallet thay vì paymentCode
     const extraData   = Buffer.from(JSON.stringify({ order_id })).toString('base64');
 
