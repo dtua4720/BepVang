@@ -1,14 +1,23 @@
-# Backend
+# Dependencies
 backend/node_modules/
-backend/.env
-backend/uploads/
-
-# Frontend
 frontend/node_modules/
+
+# Environment
+backend/.env
 frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# Build
 frontend/build/
+
+# Upload local
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
 
 # System
 .DS_Store
 Thumbs.db
-*.log
